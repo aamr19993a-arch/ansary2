@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>أنصاري - رفيقك في الذكر</title>
+    <meta name="description" content="تطبيق أنصاري للأذكار والتسبيح - تجربة إيمانية متكاملة">
+
+    <!-- PWA Settings -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#22c55e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="أنصاري">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;600;800&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Premium Splash Screen -->
+    <div id="splash-screen">
+        <div class="splash-content">
+            <img src="app_logo.svg" alt="أنصاري" class="splash-logo">
+            <div class="splash-loader"></div>
+        </div>
+    </div>
+
+    <div id="app">
+        <header class="app-header">
+            <div class="logo-container">
+                <h1 class="app-name">أنصاري</h1>
+                <p id="app-subtitle">رفيقك في الذِكر</p>
+            </div>
+            <button id="theme-toggle" class="icon-btn" onclick="toggleTheme()" aria-label="تبديل الوضع">
+                <i class="ph ph-moon-stars"></i>
+            </button>
+        </header>
+
+        <main id="main-content">
+            <!-- VIEW: HOME -->
+            <div id="view-home" class="view-section fade-in">
+                <div class="greeting-section" style="margin-bottom: 1.5rem;">
+                    <h2 class="section-title">الأقسام</h2>
+                    <p class="section-subtitle">اختر قسماً للبدء</p>
+                </div>
+
+                <div class="categories-grid">
+                    <div class="category-card" onclick="openAdhkar('morning')">
+                        <i class="ph ph-sun category-icon" style="color: #fbbf24;"></i>
+                        <h3 class="category-title">أذكار الصباح</h3>
+                    </div>
+                    <div class="category-card" onclick="openAdhkar('evening')">
+                        <i class="ph ph-moon-stars category-icon" style="color: #6366f1;"></i>
+                        <h3 class="category-title">أذكار المساء</h3>
+                    </div>
+                    <div class="category-card" onclick="openAdhkar('sleep')">
+                        <i class="ph ph-moon category-icon" style="color: #8b5cf6;"></i>
+                        <h3 class="category-title">أذكار النوم</h3>
+                    </div>
+                    <div class="category-card" onclick="openAdhkar('wakeup')">
+                        <i class="ph ph-brightness-up category-icon" style="color: #f59e0b;"></i>
+                        <h3 class="category-title">الاستيقاظ</h3>
+                    </div>
+                    <div class="category-card" onclick="openAdhkar('post_prayer')">
+                        <i class="ph ph-hands-praying category-icon" style="color: #10b981;"></i>
+                        <h3 class="category-title">بعد الصلاة</h3>
+                    </div>
+                    <div class="category-card" onclick="openRamadanList('duas_kurb')">
+                        <i class="ph ph-heart-break category-icon" style="color: #f43f5e;"></i>
+                        <h3 class="category-title">أدعية الكرب</h3>
+                    </div>
+                </div>
+
+                <div class="greeting-section" style="margin-top: 2.5rem; margin-bottom: 1.5rem;">
+                    <h2 class="section-title" style="color: #10b981;">🌙 أذكار رمضان</h2>
+                    <p class="section-subtitle">تقبل الله منا ومنكم</p>
+                </div>
+
+                <div class="categories-grid" style="grid-template-columns: 1fr;">
+                    <div class="category-card ramadan-card" onclick="openRamadanList('ramadan_before_iftar')"
+                        style="background: linear-gradient(135deg, #064e3b, #022c22); border-color: #059669; flex-direction: row; gap: 1.5rem; justify-content: flex-start; padding: 1.25rem 2rem;">
+                        <i class="ph ph-bowl-food category-icon" style="margin: 0;"></i>
+                        <h3 class="category-title" style="color: white; font-size: 1.1rem;">أذكار قبل الإفطار</h3>
+                    </div>
+                    <div class="category-card ramadan-card" onclick="openRamadanList('ramadan_after_iftar')"
+                        style="background: linear-gradient(135deg, #064e3b, #022c22); border-color: #059669; flex-direction: row; gap: 1.5rem; justify-content: flex-start; padding: 1.25rem 2rem;">
+                        <i class="ph ph-confetti category-icon" style="margin: 0;"></i>
+                        <h3 class="category-title" style="color: white; font-size: 1.1rem;">أذكار بعد الإفطار</h3>
+                    </div>
+                    <div class="category-card ramadan-card" onclick="openRamadanList('ramadan_night_qiyam')"
+                        style="background: linear-gradient(135deg, #064e3b, #022c22); border-color: #059669; flex-direction: row; gap: 1.5rem; justify-content: flex-start; padding: 1.25rem 2rem;">
+                        <i class="ph ph-star-and-crescent category-icon" style="margin: 0;"></i>
+                        <h3 class="category-title" style="color: white; font-size: 1.1rem;">أذكار القيام</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: RAMADAN LIST -->
+            <div id="view-ramadan-list" class="view-section hidden">
+                <div class="view-header"
+                    style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem;">
+                    <button class="icon-btn" onclick="showView('home')"><i class="ph ph-caret-right"></i></button>
+                    <h2 id="ramadan-list-title" class="section-title" style="margin: 0;">أذكار رمضان</h2>
+                    <button class="icon-btn" onclick="resetRamadanList()"><i
+                            class="ph ph-arrows-counter-clockwise"></i></button>
+                </div>
+                <div id="ramadan-azkar-container"></div>
+            </div>
+
+            <!-- VIEW: ADHKAR DETAIL -->
+            <div id="view-adhkar" class="view-section hidden">
+                <div class="view-header"
+                    style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem;">
+                    <button onclick="showView('home')" class="icon-btn"><i class="ph ph-caret-right"></i></button>
+                    <h2 id="adhkarTitle" class="section-title" style="margin: 0;">الأذكار</h2>
+                    <div style="width: 40px;"></div>
+                </div>
+
+                <div class="dhikr-card fade-in">
+                    <p id="dhikrText" class="dhikr-arabic">جاري التحميل...</p>
+                    <div class="dhikr-controls"
+                        style="display: flex; justify-content: center; gap: 2rem; margin-top: 2rem;">
+                        <button onclick="playAudio()" class="icon-btn" aria-label="استماع"><i
+                                class="ph ph-speaker-high"></i></button>
+                        <button onclick="toggleFavorite()" id="fav-btn" class="icon-btn" aria-label="المفضلة"><i
+                                class="ph ph-heart"></i></button>
+                    </div>
+                </div>
+
+                <div class="counter-area"
+                    style="display: flex; flex-direction: column; align-items: center; margin-top: 2rem;">
+                    <button id="dhikr-progress-btn" onclick="incrementDhikr()" class="main-btn"
+                        style="width: 160px; height: 160px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); color: white; font-size: 2rem; font-weight: 800; border: 8px solid rgba(16, 185, 129, 0.2); box-shadow: var(--shadow-floating);">0
+                        / 1</button>
+
+                    <div class="nav-controls" style="display: flex; gap: 1rem; margin-top: 2.5rem; width: 100%;">
+                        <button onclick="prevDhikr()" class="secondary-btn"
+                            style="flex: 1; padding: 1rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-weight: 600;"><i
+                                class="ph ph-caret-right"></i> السابق</button>
+                        <button onclick="nextDhikr()" class="secondary-btn"
+                            style="flex: 1; padding: 1rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-weight: 600;">التالي
+                            <i class="ph ph-caret-left"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: TASBEEH -->
+            <div id="view-tasbeeh" class="view-section hidden">
+                <div class="view-header" style="text-align: center; margin-bottom: 2rem;">
+                    <h2 class="section-title">السبحة الإلكترونية</h2>
+                </div>
+
+                <div style="padding: 0 1rem; margin-bottom: 3rem;">
+                    <select id="tasbeeh-select" onchange="changeTasbeehDhikr()"
+                        style="width: 100%; padding: 1rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-primary); font-size: 1.1rem; outline: none; box-shadow: var(--shadow-premium);">
+                        <option value="free">تسبيح حر</option>
+                        <option value="subhan_allah">سبحان الله</option>
+                        <option value="alhamdulillah">الحمد لله</option>
+                        <option value="allahu_akbar">الله أكبر</option>
+                        <option value="astaghfirullah">أستغفر الله</option>
+                        <option value="custom">مخصص...</option>
+                    </select>
+
+                    <div id="custom-setup-fields" class="hidden"
+                        style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                        <input type="text" id="custom-text-input" placeholder="اكتب الذكر هنا"
+                            oninput="updateCustomLabel()"
+                            style="padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-primary);">
+                        <input type="number" id="custom-target-input" placeholder="الهدف (مثلاً: 100)"
+                            oninput="updateCustomTarget()"
+                            style="padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-primary);">
+                    </div>
+                </div>
+
+                <div class="counter-area"
+                    style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <div style="text-align: center; margin-bottom: 3rem;">
+                        <p id="current-tasbeeh-label"
+                            style="font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 0.5rem; min-height: 1.5rem;">
+                        </p>
+                        <h2 id="tasbeeh-counter"
+                            style="font-size: 4.5rem; font-weight: 800; color: var(--primary-color);">0</h2>
+                    </div>
+
+                    <button onclick="incrementTasbeeh()" id="tasbeeh-btn"
+                        style="width: 220px; height: 220px; border-radius: 50%; border: none; background: linear-gradient(135deg, #10b981, #059669); color: white; display: flex; align-items: center; justify-content: center; font-size: 3rem; box-shadow: var(--shadow-floating); position: relative; cursor: pointer;">
+                        <i class="ph ph-hand-tap"></i>
+                    </button>
+
+                    <button onclick="resetTasbeeh()"
+                        style="margin-top: 3rem; background: none; border: 1px solid var(--border-color); padding: 0.75rem 2.5rem; border-radius: var(--radius-full); color: var(--text-secondary); font-weight: 600; cursor: pointer;">تصفير</button>
+                </div>
+            </div>
+
+            <!-- VIEW: FAVORITES -->
+            <div id="view-favorites" class="view-section hidden">
+                <h2 class="section-title" style="padding: 0 1rem; margin-bottom: 2rem;">المفضلة</h2>
+                <div id="favorites-list" style="padding: 0 1rem;"></div>
+            </div>
+
+            <!-- VIEW: SETTINGS -->
+            <div id="view-settings" class="view-section hidden">
+                <h2 class="section-title" id="settings-title" style="padding: 0 1rem; margin-bottom: 2rem;">الإعدادات
+                </h2>
+                <div style="padding: 0 1rem; display: flex; flex-direction: column; gap: 1rem;">
+                    <div class="category-card" onclick="toggleTheme()"
+                        style="flex-direction: row; justify-content: space-between; width: 100%; padding: 1.25rem 1.5rem;">
+                        <span id="label-night-mode">الوضع الليلي</span>
+                        <i class="ph ph-moon-stars" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <div class="category-card" onclick="toggleLanguage()"
+                        style="flex-direction: row; justify-content: space-between; width: 100%; padding: 1.25rem 1.5rem;">
+                        <span id="label-language">اللغة</span>
+                        <span id="current-lang-text"
+                            style="color: var(--primary-color); font-weight: 800;">العربية</span>
+                    </div>
+
+                    <div
+                        style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.5rem; margin-top: 1rem;">
+                        <h3 id="label-reminders"
+                            style="margin-bottom: 1.5rem; font-size: 1.1rem; display: flex; align-items: center; gap: 0.75rem;">
+                            <i class="ph ph-bell-ringing" style="color: var(--primary-color);"></i>
+                            تذكير الأذكار
+                        </h3>
+                        <div style="display: flex; gap: 0.75rem;">
+                            <input type="time" id="reminder-time"
+                                style="flex: 1; padding: 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-color); color: var(--text-primary); font-family: inherit;">
+                            <button onclick="saveReminder()" class="main-btn"
+                                style="padding: 0 2rem; border-radius: var(--radius-md); background: var(--primary-color); color: white; font-weight: 700;">حفظ</button>
+                        </div>
+                        <p id="reminder-status"
+                            style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 1rem;"></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="showView('home')" id="nav-home">
+                <i class="ph ph-house"></i>
+                <span id="nav-label-home">الرئيسية</span>
+            </button>
+            <button class="nav-item" onclick="showView('tasbeeh')" id="nav-tasbeeh">
+                <i class="ph ph-hand-tap"></i>
+                <span id="nav-label-tasbeeh">التسبيح</span>
+            </button>
+            <button class="nav-item" onclick="showView('favorites')" id="nav-favorites">
+                <i class="ph ph-heart"></i>
+                <span id="nav-label-favorites">المفضلة</span>
+            </button>
+            <button class="nav-item" onclick="showView('settings')" id="nav-settings">
+                <i class="ph ph-gear"></i>
+                <span id="nav-label-settings">الإعدادات</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
